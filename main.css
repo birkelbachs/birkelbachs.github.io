@@ -108,7 +108,12 @@ body.sticky-bottom-footer {
   padding-bottom: 1rem;
 }
 
+.pub-list .pub-title {
+  font-weight: 700;
+}
+
 .pub-list .pub-authors {
+  font-weight: 400;
   font-size: 0.9rem;
   letter-spacing: normal;
   line-height: 1.35;
