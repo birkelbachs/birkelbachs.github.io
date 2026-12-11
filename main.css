@@ -7,12 +7,14 @@
  ******************************************************************************/
  :root {
   --global-bg-color: #ffffff;
-  --global-code-bg-color: rgba(181, 9, 172, 0.05);
-  --global-text-color: #000000;
-  --global-text-color-light: #828282;
-  --global-theme-color: #6C5B7B; /* To change main color! colors in _variables.scss */
-  --global-hover-color: #6C5B7B; /* To change main color! colors in _variables.scss */
-  --global-hover-color-light: #eeeeee;
+  --global-code-bg-color: #f3eef7;
+  --global-text-color: #211c24;
+  --global-text-color-light: #5e5563;
+  --global-theme-color: #6c5b7b;
+  --global-hover-color: #4e3c5e;
+  --global-hover-color-light: #f6f2f8;
+  --cv-highlight: #ebe3f2;
+  --cv-rule: #b5a9be;
   --global-footer-bg-color: #1C1C1D;
   --global-footer-text-color: #e8e8e8;
   --global-footer-link-color: #ffffff;
@@ -40,6 +42,8 @@
  ******************************************************************************/
 body {
   padding-bottom: 70px;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
 }
@@ -60,18 +64,19 @@ body.sticky-bottom-footer {
 }
 
 .pub-thrust {
-  border: 2px solid #6D4C71; /* or your thrust-specific color */
+  border: 1px solid var(--cv-rule);
   border-radius: 12px;
   padding: 1.5rem 1.8rem; /* adds breathing room inside the box */
   margin-bottom: 2rem;
-  background-color: #fff; /* ensure a clean base */
+  background-color: var(--global-card-bg-color);
 }
 
 .pub-thrust h3 {
   margin-top: 0;
   margin-bottom: 0.75rem; /* space below the title */
-  font-size: 1.75rem; /* optional: slightly bigger */
-  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  font-weight: 600;
+  color: var(--global-hover-color);
 }
 
 .pub-thrust p,
@@ -105,8 +110,7 @@ body.sticky-bottom-footer {
 
 .pub-list .pub-authors {
   font-size: 0.9rem;
-  font-stretch: condensed;
-  letter-spacing: -0.015em;
+  letter-spacing: normal;
   line-height: 1.35;
 }
 
@@ -117,24 +121,11 @@ body.sticky-bottom-footer {
 }
 
 .pub-list .pub-venue-main {
-  font-weight: 700;
-}
-
-
-.thrust-1 {
-  border-color: #6B4E71; /* Deep muted plum - anchor color */
-}
-
-.thrust-2 {
-  border-color: #8C5C70; /* Muted mauve-rose - softer, warmer accent */
-}
-
-.thrust-3 {
-  border-color: #577A84; /* Desaturated blue-teal - cool complement */
-}
-
-.thrust-4 {
-  border-color: #8A6B3F; /* Muted ochre - warm balance to cool thrust-3 */
+  padding: 0 0.2em;
+  background-color: var(--cv-highlight);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-style: italic;
 }
 
 .future-vision {
@@ -175,8 +166,26 @@ body.sticky-bottom-footer {
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
+.post-title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.post-title .font-weight-bold {
+  font-weight: inherit !important;
+}
+
 h2 {
   padding-top: 20px;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-variant-caps: small-caps;
+  font-weight: 600;
+}
+
+h2:not(:empty) {
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--cv-rule);
 }
 
 p, h1, h2, h3, h4, h5, h6, em, div, li, span, strong {
@@ -198,9 +207,11 @@ hr {
 
 /* Compact, uniform publication buttons */
 .pub-list .button-cell .btn {
-  margin: 3;
-  font-size: 0.65rem;        /* small, clean text */
-  font-weight: 385;         /* medium weight for readability */
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+  background-color: var(--global-hover-color-light) !important;
+  color: var(--global-hover-color) !important;
   padding: 2px 12px;        /* compact padding */
   border-radius: 4px;       /* subtle rounding */
   display: inline-flex;     
@@ -211,6 +222,12 @@ hr {
   box-sizing: border-box;
 }
 
+
+.pub-list .button-cell .btn:hover,
+.pub-list .button-cell .btn:focus-visible,
+.pub-list .button-cell .btn[aria-expanded="true"] {
+  background-color: var(--cv-highlight) !important;
+}
 
 table td, table th {
   color: var(--global-text-color);
@@ -223,7 +240,7 @@ a, table.table a {
   color: var(--global-theme-color);
 }
 a:hover, table.table a:hover {
-  color: var(--global-theme-color);
+  color: var(--global-hover-color);
   text-decoration: underline;
 }
 a:hover:after :not(.nav-item.dropdown), table.table a:hover:after :not(.nav-item.dropdown) {
@@ -323,9 +340,8 @@ blockquote {
 
 .navbar {
   box-shadow: none;
-  /* border-bottom: 1px solid var(--global-divider-color); */
+  border-bottom: 1px solid var(--cv-rule);
   background-color: var(--global-hover-color-light);
-  opacity: 0.95;
 }
 
 .navbar .dropdown-menu {
